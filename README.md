@@ -4,7 +4,7 @@ Let an agent built on [Katonic](https://www.katonic.ai) answer the conversations
 
 Chatwoot owns the channels and the inbox. Katonic owns the agent: its model, tools, knowledge and guardrails all run on your Katonic platform, on your own infrastructure. This small service is the bridge, using Chatwoot's [Agent Bot](https://www.chatwoot.com/hc/user-guide/articles/1677497472-how-to-use-agent-bots) mechanism.
 
-> **Status.** Unit tested, and the Katonic half has been tested against a live Katonic platform. It has **not yet been run against a live Chatwoot**. The webhook bodies it expects are taken from Chatwoot's published source (see [Payloads](#payloads)).
+> **Status.** Unit tested, and run end to end against a live Katonic platform and a self-hosted Chatwoot 4.20.3 through an API inbox: replies, memory per conversation, the handoff phrase, handoff when Katonic refuses the call, and the signature check. Not yet run with a WhatsApp, email or website widget inbox, and the Docker image has not been built by us on a server.
 
 ## What it does
 
@@ -113,6 +113,7 @@ In each case below the relay posts `ERROR_MESSAGE` and opens the conversation to
 | `Could not reach Katonic` | The relay has no network path to `KATONIC_URL` |
 | `Chatwoot refused the call (401)` | `CHATWOOT_BOT_TOKEN` is wrong |
 | Webhooks answered `401 bad token` | The webhook URL does not end in `WEBHOOK_SECRET` |
+| Conversations open for people at once and the relay log shows nothing | Chatwoot could not reach the relay. Chatwoot refuses webhook addresses on a private network (its log says `has no public ip addresses`). Give the relay a public address, or on a self-hosted Chatwoot set `SAFE_FETCH_ALLOW_PRIVATE_NETWORK=true` on the Chatwoot web and worker containers |
 
 ## Security notes
 
