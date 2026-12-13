@@ -4,7 +4,7 @@ Let an agent built on [Katonic](https://www.katonic.ai) answer the conversations
 
 Chatwoot owns the channels and the inbox. Katonic owns the agent: its model, tools, knowledge and guardrails all run on your Katonic platform, on your own infrastructure. This small service is the bridge, using Chatwoot's [Agent Bot](https://www.chatwoot.com/hc/user-guide/articles/1677497472-how-to-use-agent-bots) mechanism.
 
-> **Status.** Unit tested, and run end to end against a live Katonic platform and a self-hosted Chatwoot 4.20.3 through an API inbox: replies, memory per conversation, the handoff phrase, handoff when Katonic refuses the call, and the signature check. Not yet run with a WhatsApp, email or website widget inbox, and the Docker image has not been built by us on a server.
+> **Status.** Unit tested, and run end to end against a live Katonic platform and a self-hosted Chatwoot 4.20.3 through a website chat inbox and an API inbox: replies, memory per conversation, the handoff phrase, handoff when Katonic refuses the call, and the signature check. Not yet run with a WhatsApp or email inbox or with Chatwoot's hosted service, and the Docker image has not been built by us on a server.
 
 ## What it does
 
